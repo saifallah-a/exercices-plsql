@@ -1,0 +1,13 @@
+DECLARE 
+	v_nb NUMBER ;
+BEGIN 
+	SELECT COUNT(*)
+	INTO v_nb 
+	WHERE DEPARTMENT_ID =(
+		SELECT DEPARTMENT _ID 
+		FROM DEPARTMENTS
+		WHERE UPPER (DEPARTMENT_NAME)='HUMAN RESSOURCES '
+	);
+	DBMS_OUTPUT.PUT_LINE('le nombre d''employes dans le department est :'||v_nb );
+END;
+/
